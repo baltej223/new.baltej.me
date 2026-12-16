@@ -23,7 +23,7 @@ export type Project = {
    * Optional hand-made illustration. Leave it out: featured projects without
    * one get a Game of Life plate seeded from their slug automatically.
    */
-  plate?: { kind: "gossip" | "http" | "regression"; title: string; ratio?: string };
+  plate?: { kind: "gossip" | "http" | "regression" | "ndrange"; title: string; ratio?: string };
 };
 
 export const person = {
@@ -79,8 +79,13 @@ export const projects: Project[] = [
     line: "Rust FFI bindings to OpenCL",
     lang: "Rust, C",
     date: "2026",
-    summary: "<Focus>Rust FFI bindings</Focus> to OpenCL, with a dev container set up for OpenCL on <Focus>Intel GPUs</Focus>.",
+    summary: "Rust FFI bindings to OpenCL, with a dev container set up for OpenCL on Intel GPUs.",
     featured: true,
+    plate: {
+      kind: "ndrange",
+      title: "Illustration: one kernel launch, work-groups in waves, read back into a Vec<f32>",
+      ratio: "16 / 9",
+    },
     links: [{ label: "Source", href: "https://github.com/baltej223/opencl-rs" }],
   },
   {
@@ -89,7 +94,7 @@ export const projects: Project[] = [
     line: "JavaScript client for DukeDB",
     lang: "JavaScript",
     date: "Jun 2026",
-    summary: "The <Focus>client SDK</Focus> for DukeDB, for Node and Bun.",
+    summary: "The client SDK for DukeDB, for Node and Bun.",
     links: [{ label: "Source", href: "https://github.com/baltej223/duke-client" }],
   },
   {
@@ -99,7 +104,7 @@ export const projects: Project[] = [
     lang: "Kubernetes",
     date: "Nov 2025",
     summary:
-      "Backend for a <Focus>campus-wide live AR event</Focus>: Express and Firebase Realtime Database, on a <Focus>five-node Kubernetes cluster</Focus> with autoscaling.",
+      "Backend for a campus-wide live AR event: Express and Firebase Realtime Database, on a five-node Kubernetes cluster with autoscaling.",
     measured: "2,000 concurrent users at sub-second response times.",
     links: [],
   },

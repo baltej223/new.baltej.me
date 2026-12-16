@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { readRamp } from "@/lib/sim/palette";
 import { gossipPlate } from "@/lib/plates/gossip";
 import { httpPlate } from "@/lib/plates/http";
+import { ndrangePlate } from "@/lib/plates/ndrange";
 import { regressionPlate } from "@/lib/plates/regression";
 import { signaturePlate } from "@/lib/plates/signature";
 import type { PlateProgram, PlateTheme } from "@/lib/plates/types";
@@ -14,6 +15,7 @@ const PROGRAMS = {
   gossip: () => gossipPlate(),
   http: () => httpPlate(),
   regression: () => regressionPlate(),
+  ndrange: () => ndrangePlate(),
   signature: (seed: string) => signaturePlate(seed),
 } satisfies Record<string, (seed: string) => PlateProgram>;
 
