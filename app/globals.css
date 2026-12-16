@@ -43,6 +43,7 @@
 }
 
 :root[data-palette="dye"] {
+  --signal-text: #a3281c;
   --ground: #ebe7de;
   --field-ground: #e3ded2;
   --ink: #16140f;
@@ -62,6 +63,7 @@
 }
 
 :root[data-palette="graphite"] {
+  --signal-text: #b2340f;
   --ground: #e5e5e0;
   --field-ground: #dcdcd6;
   --ink: #111111;
@@ -79,6 +81,7 @@
 }
 
 :root[data-palette="night"] {
+  --signal-text: #ff7d52;
   --ground: #121110;
   --field-ground: #191816;
   --ink: #ebe6da;

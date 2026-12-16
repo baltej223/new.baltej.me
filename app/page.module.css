@@ -11,6 +11,23 @@
   font-size: 0.875rem;
 }
 
+.topRight {
+  grid-column: 11 / -1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--s-5);
+  font-size: 0.875rem;
+}
+
+.topRight > a {
+  text-decoration-color: transparent;
+}
+
+.topRight > a:hover {
+  text-decoration-color: currentColor;
+}
+
 .nav a {
   text-decoration-color: transparent;
 }
@@ -396,7 +413,19 @@ a.indexRow:hover .indexName {
 
 /* ---------- Narrow ---------- */
 @media (max-width: 960px) {
-  .nav,
+  .nav {
+    grid-column: 1 / span 16;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+  }
+
+  .topRight {
+    grid-column: 17 / -1;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--s-1);
+  }
+
   .identity,
   .artwork,
   .fText,

@@ -1,6 +1,7 @@
 import Emergence from "@/components/emergence/Emergence";
 import Plate from "@/components/plates/Plate";
 import Rich from "@/components/Rich";
+import PaletteSwitch from "@/components/PaletteSwitch";
 import { contact, experience, person, projects, recognition, writing } from "@/content/site";
 import s from "./page.module.css";
 
@@ -22,7 +23,11 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
           <a href="https://baltej.me/resume.pdf">Résumé</a>
+          <a href="https://github.com/baltej223">GitHub</a>
         </nav>
+        <div className={s.topRight}>
+          <PaletteSwitch />
+        </div>
       </header>
 
       <main>

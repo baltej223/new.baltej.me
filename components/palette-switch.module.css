@@ -1,0 +1,42 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font: var(--mono-s);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: var(--s-1) 0;
+  cursor: pointer;
+}
+
+.swatches {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.swatches i {
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+  transition: transform 160ms var(--ease-out);
+}
+
+.btn:hover .swatches i:nth-child(1) {
+  transform: translateY(-2px);
+}
+
+.btn:active .swatches i {
+  transform: scale(0.9);
+}
+
+.name {
+  min-width: 4.5em;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.25em;
+}
+
+.btn:hover .name {
+  text-decoration-color: currentColor;
+}
