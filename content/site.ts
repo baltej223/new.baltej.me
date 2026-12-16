@@ -23,7 +23,7 @@ export type Project = {
    * Optional hand-made illustration. Leave it out: featured projects without
    * one get a Game of Life plate seeded from their slug automatically.
    */
-  plate?: { kind: "gossip" | "http" | "regression" | "ndrange"; title: string; ratio?: string };
+  plate?: { kind: "gossip" | "http" | "regression" | "autoscale"; title: string; ratio?: string };
 };
 
 export const person = {
@@ -80,12 +80,7 @@ export const projects: Project[] = [
     lang: "Rust, C",
     date: "2026",
     summary: "Rust FFI bindings to OpenCL, with a dev container set up for OpenCL on Intel GPUs.",
-    featured: true,
-    plate: {
-      kind: "ndrange",
-      title: "Illustration: one kernel launch, work-groups in waves, read back into a Vec<f32>",
-      ratio: "16 / 9",
-    },
+
     links: [{ label: "Source", href: "https://github.com/baltej223/opencl-rs" }],
   },
   {
@@ -107,6 +102,12 @@ export const projects: Project[] = [
       "Backend for a campus-wide live AR event: Express and Firebase Realtime Database, on a five-node Kubernetes cluster with autoscaling.",
     measured: "2,000 concurrent users at sub-second response times.",
     links: [],
+    featured: true,
+    plate: {
+      kind: "autoscale",
+      title: "Illustration: pods scaling across five nodes under a synthetic event load",
+      ratio: "16 / 9",
+    },
   },
   {
     slug: "nivesh",
