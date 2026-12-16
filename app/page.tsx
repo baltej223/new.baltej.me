@@ -1,5 +1,6 @@
 import Emergence from "@/components/emergence/Emergence";
 import Plate from "@/components/plates/Plate";
+import Rich from "@/components/Rich";
 import { contact, experience, person, projects, recognition, writing } from "@/content/site";
 import s from "./page.module.css";
 
@@ -88,7 +89,9 @@ export default function Home() {
                     {p.date} · {p.lang}
                   </p>
                   <h3 className={s.fName}>{p.name}</h3>
-                  <p className={s.fSummary}>{p.summary}</p>
+                  <p className={s.fSummary}>
+                    <Rich text={p.summary} />
+                  </p>
                   {p.measured ? (
                     <p className={s.fMeasured}>
                       <span>Measured</span> {p.measured}
@@ -122,7 +125,9 @@ export default function Home() {
                   <p className={s.pDate}>{p.date}</p>
                   <h4 className={s.pName}>{p.name}</h4>
                   <div className={s.pBody}>
-                    <p>{p.summary}</p>
+                    <p>
+                      <Rich text={p.summary} />
+                    </p>
                   </div>
                   <div className={s.pSide}>
                     {p.measured ? <p className={s.pMeasured}>{p.measured}</p> : null}
@@ -146,7 +151,9 @@ export default function Home() {
                 <p className={s.pDate}>{e.date}</p>
                 <h3 className={s.pName}>{e.role}</h3>
                 <div className={s.pBody}>
-                  <p>{e.summary}</p>
+                  <p>
+                    <Rich text={e.summary} />
+                  </p>
                 </div>
                 <div className={s.pSide}>
                   <p className={s.pLang}>{e.org}</p>

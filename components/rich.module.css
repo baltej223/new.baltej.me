@@ -1,0 +1,6 @@
+.focus {
+  font-weight: 650;
+  font-variation-settings: "wdth" 112;
+  color: var(--signal-text, var(--ink));
+  letter-spacing: -0.005em;
+}

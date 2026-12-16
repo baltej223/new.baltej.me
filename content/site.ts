@@ -12,6 +12,7 @@ export type Project = {
   line: string; // index one-liner
   lang: string;
   date: string; // display date
+  /** Wrap key phrases in <Focus>…</Focus> to emphasise them. */
   summary: string;
   measured?: string;
   links: Link[];
@@ -40,7 +41,7 @@ export const projects: Project[] = [
     lang: "Go",
     date: "Jun 2026",
     summary:
-      "A key-value database that runs as a cluster with no external dependencies. Nodes learn about each other through a gossip protocol, keys are placed by consistent hashing, and any node accepts a request and forwards it to the owner. Node-to-node traffic runs over custom TCP protocols.",
+      "A <Focus>distributed key-value database</Focus> that runs as a cluster with <Focus>no external dependencies</Focus>. Nodes learn about each other through a <Focus>gossip protocol</Focus>, keys are placed by <Focus>consistent hashing</Focus>, and any node accepts a request and forwards it to the owner. Node-to-node traffic runs over <Focus>custom TCP protocols</Focus>.",
     measured: "100K+ reads and writes under stress test at 100% success; 10,000 batched PUT/GETs in 0.9 s.",
     links: [{ label: "Source", href: "https://github.com/baltej223/dukedb" }],
     featured: true,
@@ -53,7 +54,7 @@ export const projects: Project[] = [
     lang: "C",
     date: "Mar 2026",
     summary:
-      "A single-threaded HTTP/1.1 server written directly against POSIX sockets, without libraries. Its parser handles headers and Content-Length, rejects malformed requests, and enforces request boundaries at the byte level.",
+      "A single-threaded <Focus>HTTP/1.1 server</Focus> written directly against <Focus>POSIX sockets</Focus>, <Focus>without libraries</Focus>. Its parser handles headers and Content-Length, rejects malformed requests, and enforces request boundaries <Focus>at the byte level</Focus>.",
     measured: "21,000+ requests/s at under 5 ms mean latency. ApacheBench, 50 concurrent clients, 100K requests, no keep-alive.",
     links: [{ label: "Source", href: "https://github.com/baltej223/Http_in_C" }],
     featured: true,
@@ -66,7 +67,7 @@ export const projects: Project[] = [
     lang: "Rust",
     date: "Oct 2026",
     summary:
-      "An ordinary-least-squares regression pipeline written from scratch in Rust and checked against scikit-learn on the same data.",
+      "An <Focus>ordinary-least-squares</Focus> regression pipeline written <Focus>from scratch in Rust</Focus> and checked against <Focus>scikit-learn</Focus> on the same data.",
     measured: "Matches scikit-learn: RMSE 66,197, MAE 47,552, R² 0.698 (unstandardised features).",
     links: [{ label: "Source", href: "https://github.com/baltej223/multiple_linear_regression" }],
     featured: true,
@@ -78,7 +79,7 @@ export const projects: Project[] = [
     line: "Rust FFI bindings to OpenCL",
     lang: "Rust, C",
     date: "2026",
-    summary: "Rust FFI bindings to OpenCL, with a dev container set up for OpenCL on Intel GPUs.",
+    summary: "<Focus>Rust FFI bindings</Focus> to OpenCL, with a dev container set up for OpenCL on <Focus>Intel GPUs</Focus>.",
     featured: true,
     links: [{ label: "Source", href: "https://github.com/baltej223/opencl-rs" }],
   },
@@ -88,7 +89,7 @@ export const projects: Project[] = [
     line: "JavaScript client for DukeDB",
     lang: "JavaScript",
     date: "Jun 2026",
-    summary: "The client SDK for DukeDB, for Node and Bun.",
+    summary: "The <Focus>client SDK</Focus> for DukeDB, for Node and Bun.",
     links: [{ label: "Source", href: "https://github.com/baltej223/duke-client" }],
   },
   {
@@ -98,7 +99,7 @@ export const projects: Project[] = [
     lang: "Kubernetes",
     date: "Nov 2025",
     summary:
-      "Backend for a campus-wide live AR event: Express and Firebase Realtime Database, on a five-node Kubernetes cluster with autoscaling.",
+      "Backend for a <Focus>campus-wide live AR event</Focus>: Express and Firebase Realtime Database, on a <Focus>five-node Kubernetes cluster</Focus> with autoscaling.",
     measured: "2,000 concurrent users at sub-second response times.",
     links: [],
   },
@@ -109,7 +110,7 @@ export const projects: Project[] = [
     lang: "—",
     date: "Feb 2026",
     summary:
-      "An AI-assisted fintech platform for portfolio analysis and mutual-fund comparison, built during Makeathon 8.0, where it took first place.",
+      "An AI-assisted fintech platform for <Focus>portfolio analysis</Focus> and mutual-fund comparison, built during Makeathon 8.0, where it <Focus>took first place</Focus>.",
     links: [],
     placeholder: true,
   },
@@ -136,7 +137,7 @@ export const experience = [
     org: "Electronics Department, Thapar Institute",
     date: "Jun–Jul 2026",
     summary:
-      "Built the No Objection Certificate pipeline for the university's internship portal in TypeScript and PostgreSQL, now serving 250+ students, with 20+ REST endpoints for internships, student records and documents.",
+      "Built the <Focus>No Objection Certificate pipeline</Focus> for the university's internship portal in TypeScript and PostgreSQL, now <Focus>serving 250+ students</Focus>, with 20+ REST endpoints for internships, student records and documents.",
   },
 ];
 
