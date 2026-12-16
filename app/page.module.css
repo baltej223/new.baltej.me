@@ -331,6 +331,24 @@ a.indexRow:hover .indexName {
   border-top: 1px solid var(--ink);
 }
 
+/* ---------- About ---------- */
+.portrait {
+  grid-column: 6 / span 5;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--field-ground);
+}
+
+#about .prose {
+  grid-row: 1;
+}
+
 /* ---------- About: teentaal ---------- */
 .taal {
   grid-column: 12 / span 11;
@@ -339,8 +357,23 @@ a.indexRow:hover .indexName {
 
 .taalCycle {
   display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
+  /* four divisions of four beats, with a spacer track between divisions */
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr)) var(--s-3) repeat(4, minmax(0, 1fr)) var(--s-3)
+    repeat(4, minmax(0, 1fr)) var(--s-3) repeat(4, minmax(0, 1fr));
   column-gap: 3px;
+}
+
+.taalCycle li:nth-child(5) {
+  grid-column-start: 6;
+}
+
+.taalCycle li:nth-child(9) {
+  grid-column-start: 11;
+}
+
+.taalCycle li:nth-child(13) {
+  grid-column-start: 16;
 }
 
 .taalCycle li {
@@ -348,10 +381,6 @@ a.indexRow:hover .indexName {
   grid-template-rows: 1.1rem auto auto;
   gap: var(--s-1);
   font: var(--mono-s);
-}
-
-.taalCycle li:nth-child(4n + 1):not(:first-child) {
-  margin-left: var(--s-3);
 }
 
 .taalCycle i {
@@ -428,6 +457,7 @@ a.indexRow:hover .indexName {
   .fPlate,
   .taal,
   .mail,
+  .portrait,
   .alsoHead,
   .sectionHead,
   .projects,
@@ -459,6 +489,23 @@ a.indexRow:hover .indexName {
 
   .feature {
     row-gap: var(--s-5);
+  }
+
+  .portrait {
+    grid-row: auto;
+    max-width: 18rem;
+  }
+
+  #about .prose {
+    grid-row: auto;
+  }
+
+  .taalCycle {
+    column-gap: 2px;
+  }
+
+  .taalBol {
+    display: none;
   }
 
   .project {

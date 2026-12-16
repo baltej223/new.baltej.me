@@ -188,6 +188,10 @@ export default function Home() {
 
         <section id="about" className={`grid ${s.section}`} aria-labelledby="about-h">
           <h2 id="about-h" className={s.sectionHead}>About</h2>
+          <picture className={s.portrait}>
+            <source srcSet="/images/baltej.webp" type="image/webp" />
+            <img src="/images/baltej.jpg" width={800} height={1000} alt="Baltej Singh" loading="eager" decoding="async" />
+          </picture>
           <div className={s.prose}>
             <p>
               I&rsquo;m in my third year of computer science at Thapar. Most of what I know I learned by rebuilding
