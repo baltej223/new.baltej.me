@@ -362,17 +362,24 @@ a.indexRow:hover .indexName {
     linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l) no-repeat;
 }
 
-/* Greyscale source; multiply maps its white to the palette ground (duotone ink → ground). */
+/* Shown greyscale; natural colour returns on hover. */
 .portrait img {
   display: block;
   width: 100%;
   height: auto;
-  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.06);
+  transition: filter 520ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .portrait:hover img {
+    filter: grayscale(0) contrast(1);
+    transition-duration: 380ms;
+  }
 }
 
 :global(:root[data-palette="night"]) .portrait img {
-  mix-blend-mode: normal;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 #about .prose {
