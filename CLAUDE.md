@@ -25,3 +25,7 @@
 - Use Rust and WebAssembly for the simulation engine.
 - Keep rendering and simulation logic separated.
 - Prioritize performance and accessibility.
+
+## Handoff
+
+- Before starting any work, read `AGENTS.md` (current state, workflows, decisions), `PRODUCT.md` (facts) and `DESIGN.md` (visual system).
