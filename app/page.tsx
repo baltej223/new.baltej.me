@@ -189,11 +189,10 @@ export default function Home() {
         <section id="about" className={`grid ${s.section}`} aria-labelledby="about-h">
           <h2 id="about-h" className={s.sectionHead}>About</h2>
           <div className={s.prose}>
-            <p className={s.draft}>
-              [Draft, to be written together] I&rsquo;m in my third year of computer science at Thapar. Most of
-              what I know I learned by rebuilding something I was already using, until the parts stopped
-              looking like magic. Away from the keyboard: the harmonium and Hindustani classical music,
-              poetry, and learning languages.
+            <p>
+              I&rsquo;m in my third year of computer science at Thapar. Most of what I know I learned by rebuilding
+              something I was already using, until the parts stopped looking like magic. Away from the keyboard:
+              Hindustani classical music, poetry, and learning languages.
             </p>
           </div>
           <figure className={s.taal}>

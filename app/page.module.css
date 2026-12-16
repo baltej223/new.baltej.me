@@ -223,10 +223,6 @@ a.indexRow:hover .indexName {
   line-height: 1.5;
 }
 
-.draft {
-  color: var(--ink-2);
-}
-
 .entries {
   margin-top: var(--s-5);
 }
