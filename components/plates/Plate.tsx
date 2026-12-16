@@ -5,14 +5,17 @@ import { readRamp } from "@/lib/sim/palette";
 import { gossipPlate } from "@/lib/plates/gossip";
 import { httpPlate } from "@/lib/plates/http";
 import { regressionPlate } from "@/lib/plates/regression";
+import { signaturePlate } from "@/lib/plates/signature";
 import type { PlateProgram, PlateTheme } from "@/lib/plates/types";
 import styles from "./plate.module.css";
 
+/** Optional hand-made plates. Any project without one gets `signature`. */
 const PROGRAMS = {
-  gossip: gossipPlate,
-  http: httpPlate,
-  regression: regressionPlate,
-} satisfies Record<string, () => PlateProgram>;
+  gossip: () => gossipPlate(),
+  http: () => httpPlate(),
+  regression: () => regressionPlate(),
+  signature: (seed: string) => signaturePlate(seed),
+} satisfies Record<string, (seed: string) => PlateProgram>;
 
 export type PlateKind = keyof typeof PROGRAMS;
 
@@ -30,14 +33,24 @@ function readTheme(): PlateTheme {
   };
 }
 
-export default function Plate({ kind, title, ratio }: { kind: PlateKind; title: string; ratio: string }) {
+export default function Plate({
+  kind,
+  seed,
+  title,
+  ratio,
+}: {
+  kind: PlateKind;
+  seed: string;
+  title: string;
+  ratio: string;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const capRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d", { alpha: false })!;
-    const program = PROGRAMS[kind]();
+    const program = PROGRAMS[kind](seed);
     let theme = readTheme();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let onScreen = false;
@@ -94,7 +107,7 @@ export default function Plate({ kind, title, ratio }: { kind: PlateKind; title: 
       mo.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [kind]);
+  }, [kind, seed]);
 
   return (
     <figure className={styles.plate}>

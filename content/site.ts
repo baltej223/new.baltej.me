@@ -16,8 +16,13 @@ export type Project = {
   measured?: string;
   links: Link[];
   placeholder?: boolean;
-  /** Featured projects carry an illustration of their mechanism. */
-  plate?: { kind: "gossip" | "http" | "regression"; title: string; ratio: string };
+  /** Shown large, with a plate. Everything else goes in the compact list. */
+  featured?: boolean;
+  /**
+   * Optional hand-made illustration. Leave it out: featured projects without
+   * one get a Game of Life plate seeded from their slug automatically.
+   */
+  plate?: { kind: "gossip" | "http" | "regression"; title: string; ratio?: string };
 };
 
 export const person = {
@@ -38,6 +43,7 @@ export const projects: Project[] = [
       "A key-value database that runs as a cluster with no external dependencies. Nodes learn about each other through a gossip protocol, keys are placed by consistent hashing, and any node accepts a request and forwards it to the owner. Node-to-node traffic runs over custom TCP protocols.",
     measured: "100K+ reads and writes under stress test at 100% success; 10,000 batched PUT/GETs in 0.9 s.",
     links: [{ label: "Source", href: "https://github.com/baltej223/dukedb" }],
+    featured: true,
     plate: { kind: "gossip", title: "Illustration: push gossip, one row per round. Red marks nodes informed in the last 3 rounds", ratio: "16 / 9" },
   },
   {
@@ -50,6 +56,7 @@ export const projects: Project[] = [
       "A single-threaded HTTP/1.1 server written directly against POSIX sockets, without libraries. Its parser handles headers and Content-Length, rejects malformed requests, and enforces request boundaries at the byte level.",
     measured: "21,000+ requests/s at under 5 ms mean latency. ApacheBench, 50 concurrent clients, 100K requests, no keep-alive.",
     links: [{ label: "Source", href: "https://github.com/baltej223/Http_in_C" }],
+    featured: true,
     plate: { kind: "http", title: "Illustration: a request, parsed byte by byte", ratio: "5 / 2" },
   },
   {
@@ -62,6 +69,7 @@ export const projects: Project[] = [
       "An ordinary-least-squares regression pipeline written from scratch in Rust and checked against scikit-learn on the same data.",
     measured: "Matches scikit-learn: RMSE 66,197, MAE 47,552, R² 0.698 (unstandardised features).",
     links: [{ label: "Source", href: "https://github.com/baltej223/multiple_linear_regression" }],
+    featured: true,
     plate: { kind: "regression", title: "Illustration: least squares, refit on every point", ratio: "16 / 9" },
   },
   {
@@ -71,6 +79,7 @@ export const projects: Project[] = [
     lang: "Rust, C",
     date: "2026",
     summary: "Rust FFI bindings to OpenCL, with a dev container set up for OpenCL on Intel GPUs.",
+    featured: true,
     links: [{ label: "Source", href: "https://github.com/baltej223/opencl-rs" }],
   },
   {

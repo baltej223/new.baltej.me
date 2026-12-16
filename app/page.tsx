@@ -80,7 +80,7 @@ export default function Home() {
         <section id="work" className={`grid ${s.section}`} aria-labelledby="work-h">
           <h2 id="work-h" className={s.bigHead}>Work</h2>
           {projects
-            .filter((p) => p.plate)
+            .filter((p) => p.featured)
             .map((p) => (
               <article key={p.slug} id={p.slug} className={s.feature}>
                 <div className={s.fText}>
@@ -103,7 +103,12 @@ export default function Home() {
                   </p>
                 </div>
                 <div className={s.fPlate}>
-                  <Plate kind={p.plate!.kind} title={p.plate!.title} ratio={p.plate!.ratio} />
+                  <Plate
+                    kind={p.plate?.kind ?? "signature"}
+                    seed={p.slug}
+                    title={p.plate?.title ?? "Game of Life, seeded from this project's name: one row, recorded per generation"}
+                    ratio={p.plate?.ratio ?? "16 / 7"}
+                  />
                 </div>
               </article>
             ))}
@@ -111,7 +116,7 @@ export default function Home() {
           <h3 className={s.alsoHead}>Also</h3>
           <ol className={s.projects}>
             {projects
-              .filter((p) => !p.plate)
+              .filter((p) => !p.featured)
               .map((p) => (
                 <li key={p.slug} id={p.slug} className={s.project} data-placeholder={p.placeholder || undefined}>
                   <p className={s.pDate}>{p.date}</p>
