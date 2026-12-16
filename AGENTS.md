@@ -11,9 +11,8 @@ system). `CLAUDE.md` holds the owner's standing rules; they override anything he
   **read-only**: a source of facts (projects, dates, links), never of design or code.
   Never edit it, install into it, or build it.
 - **No deploys, and no pushing to a remote without asking.** The remote `origin` =
-  `git@github.com:baltej223/new.baltej.me.git` is configured, but nothing has
-  been pushed. The owner has not yet chosen whether the branch stays `master`
-  or becomes `main`.
+  `git@github.com:baltej223/new.baltej.me.git`, and branch `master` tracks
+  `origin/master` (first push 2026-12-17).
 - Never invent facts: achievements, metrics, dates, links. Unknowns stay as
   clearly marked placeholders, and you ask the owner about them.
 - Do not commit `.agents/`, `.claude/`, `skills-lock.json` or `prompt.md`
