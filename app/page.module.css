@@ -227,10 +227,171 @@ a.indexRow:hover .indexName {
 
 .contact {
   grid-column: 12 / -1;
+  margin-top: var(--s-4);
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2) var(--s-5);
   font-size: 1.125rem;
+}
+
+/* ---------- Featured work ---------- */
+.bigHead {
+  grid-column: 1 / -1;
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  font-weight: 750;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  padding-bottom: var(--s-6);
+}
+
+.feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding-block: var(--s-6) var(--s-8);
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: var(--s-6);
+}
+
+.fText {
+  grid-column: 1 / span 9;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 34rem;
+}
+
+.fMeta {
+  font: var(--mono-s);
+  color: var(--ink-3);
+}
+
+.fName {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin-top: calc(-1 * var(--s-2));
+}
+
+.fSummary {
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.fMeasured {
+  font: var(--mono-m);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--ink);
+}
+
+.fMeasured span {
+  display: block;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  margin-bottom: var(--s-1);
+}
+
+.fLinks {
+  display: flex;
+  gap: var(--s-4);
+}
+
+.fPlate {
+  grid-column: 11 / -1;
+}
+
+.alsoHead {
+  grid-column: 1 / span 4;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 112;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--ink);
+}
+
+.alsoHead + .projects {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--ink);
+}
+
+/* ---------- About: teentaal ---------- */
+.taal {
+  grid-column: 12 / span 11;
+  margin: var(--s-6) 0 0;
+}
+
+.taalCycle {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  column-gap: 3px;
+}
+
+.taalCycle li {
+  display: grid;
+  grid-template-rows: 1.1rem auto auto;
+  gap: var(--s-1);
+  font: var(--mono-s);
+}
+
+.taalCycle li:nth-child(4n + 1):not(:first-child) {
+  margin-left: var(--s-3);
+}
+
+.taalCycle i {
+  display: block;
+  aspect-ratio: 1;
+  background: var(--age-6);
+}
+
+.taalCycle li[data-kind="sam"] i {
+  background: var(--age-1);
+}
+
+.taalCycle li[data-kind="tali"] i {
+  background: var(--ink);
+}
+
+.taalCycle li[data-kind="khali"] i {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.taalCycle li[data-kind="beat"] i {
+  background: var(--age-4);
+}
+
+.taalMark {
+  color: var(--ink);
+}
+
+.taalBol {
+  color: var(--ink-3);
+}
+
+.taalCap {
+  margin-top: var(--s-3);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  max-width: 34rem;
+}
+
+/* ---------- Contact ---------- */
+.mail {
+  grid-column: 12 / -1;
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.mail a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
 }
 
 /* ---------- Narrow ---------- */
@@ -238,6 +399,11 @@ a.indexRow:hover .indexName {
   .nav,
   .identity,
   .artwork,
+  .fText,
+  .fPlate,
+  .taal,
+  .mail,
+  .alsoHead,
   .sectionHead,
   .projects,
   .prose,
@@ -264,6 +430,10 @@ a.indexRow:hover .indexName {
 
   .entries li {
     grid-template-columns: 1fr;
+  }
+
+  .feature {
+    row-gap: var(--s-5);
   }
 
   .project {

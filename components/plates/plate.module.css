@@ -1,0 +1,36 @@
+.plate {
+  margin: 0;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio, 16 / 9);
+  background: var(--field-ground);
+}
+
+@media (max-width: 600px) {
+  .canvas {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--rule);
+  margin-top: var(--s-2);
+  font: var(--mono-s);
+}
+
+.title {
+  color: var(--ink-2);
+}
+
+.live {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}

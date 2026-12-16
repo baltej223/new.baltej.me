@@ -1,6 +1,15 @@
 import Emergence from "@/components/emergence/Emergence";
+import Plate from "@/components/plates/Plate";
 import { contact, experience, person, projects, recognition, writing } from "@/content/site";
 import s from "./page.module.css";
+
+const BOLS = ["dha", "dhin", "dhin", "dha", "dha", "dhin", "dhin", "dha", "dha", "tin", "tin", "ta", "ta", "dhin", "dhin", "dha"];
+const MARKS: Record<number, string> = { 0: "X", 4: "2", 8: "0", 12: "3" };
+const TEENTAAL = BOLS.map((bol, i) => ({
+  bol,
+  mark: MARKS[i] ?? "",
+  kind: i === 0 ? "sam" : i === 8 ? "khali" : i % 4 === 0 ? "tali" : "beat",
+}));
 
 export default function Home() {
   return (
@@ -69,26 +78,58 @@ export default function Home() {
         </section>
 
         <section id="work" className={`grid ${s.section}`} aria-labelledby="work-h">
-          <h2 id="work-h" className={s.sectionHead}>Work</h2>
-          <ol className={s.projects}>
-            {projects.map((p) => (
-              <li key={p.slug} id={p.slug} className={s.project} data-placeholder={p.placeholder || undefined}>
-                <p className={s.pDate}>{p.date}</p>
-                <h3 className={s.pName}>{p.name}</h3>
-                <div className={s.pBody}>
-                  <p>{p.summary}</p>
+          <h2 id="work-h" className={s.bigHead}>Work</h2>
+          {projects
+            .filter((p) => p.plate)
+            .map((p) => (
+              <article key={p.slug} id={p.slug} className={s.feature}>
+                <div className={s.fText}>
+                  <p className={s.fMeta}>
+                    {p.date} · {p.lang}
+                  </p>
+                  <h3 className={s.fName}>{p.name}</h3>
+                  <p className={s.fSummary}>{p.summary}</p>
+                  {p.measured ? (
+                    <p className={s.fMeasured}>
+                      <span>Measured</span> {p.measured}
+                    </p>
+                  ) : null}
+                  <p className={s.fLinks}>
+                    {p.links.map((l) => (
+                      <a key={l.href} href={l.href}>
+                        {l.label}
+                      </a>
+                    ))}
+                  </p>
                 </div>
-                <div className={s.pSide}>
-                  {p.measured ? <p className={s.pMeasured}>{p.measured}</p> : null}
-                  <p className={s.pLang}>{p.lang}</p>
-                  {p.links.map((l) => (
-                    <a key={l.href} href={l.href}>
-                      {l.label}
-                    </a>
-                  ))}
+                <div className={s.fPlate}>
+                  <Plate kind={p.plate!.kind} title={p.plate!.title} ratio={p.plate!.ratio} />
                 </div>
-              </li>
+              </article>
             ))}
+
+          <h3 className={s.alsoHead}>Also</h3>
+          <ol className={s.projects}>
+            {projects
+              .filter((p) => !p.plate)
+              .map((p) => (
+                <li key={p.slug} id={p.slug} className={s.project} data-placeholder={p.placeholder || undefined}>
+                  <p className={s.pDate}>{p.date}</p>
+                  <h4 className={s.pName}>{p.name}</h4>
+                  <div className={s.pBody}>
+                    <p>{p.summary}</p>
+                  </div>
+                  <div className={s.pSide}>
+                    {p.measured ? <p className={s.pMeasured}>{p.measured}</p> : null}
+                    <p className={s.pLang}>{p.lang}</p>
+                    {p.links.map((l) => (
+                      <a key={l.href} href={l.href}>
+                        {l.label}
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              ))}
           </ol>
         </section>
 
@@ -138,13 +179,31 @@ export default function Home() {
               poetry, and learning languages.
             </p>
           </div>
+          <figure className={s.taal}>
+            <ol className={s.taalCycle} aria-label="Teentaal: sixteen beats in four divisions of four">
+              {TEENTAAL.map((b, i) => (
+                <li key={i} data-kind={b.kind}>
+                  <span className={s.taalMark}>{b.mark}</span>
+                  <i />
+                  <span className={s.taalBol}>{b.bol}</span>
+                </li>
+              ))}
+            </ol>
+            <figcaption className={s.taalCap}>
+              Teentaal, sixteen beats in four divisions. Claps fall on beats 1, 5 and 13; beat 9 is khali, the
+              open wave of the hand.
+            </figcaption>
+          </figure>
         </section>
       </main>
 
       <footer id="contact" className={`grid ${s.section} ${s.footer}`} aria-labelledby="contact-h">
         <h2 id="contact-h" className={s.sectionHead}>Contact</h2>
+        <p className={s.mail}>
+          <a href={contact[0]!.href}>{contact[0]!.label}</a>
+        </p>
         <ul className={s.contact}>
-          {contact.map((c) => (
+          {contact.slice(1).map((c) => (
             <li key={c.href}>
               <a href={c.href}>{c.label}</a>
             </li>
