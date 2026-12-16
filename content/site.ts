@@ -41,7 +41,7 @@ export const projects: Project[] = [
     lang: "Go",
     date: "Jun 2026",
     summary:
-      "A <Focus>distributed key-value database</Focus> that runs as a cluster with <Focus>no external dependencies</Focus>. Nodes learn about each other through a <Focus>gossip protocol</Focus>, keys are placed by <Focus>consistent hashing</Focus>, and any node accepts a request and forwards it to the owner. Node-to-node traffic runs over <Focus>custom TCP protocols</Focus>.",
+      "A <Focus>distributed key-value database</Focus> that runs as a cluster with no external dependencies. Nodes learn about each other through a <Focus>gossip protocol</Focus>, keys are placed by consistent hashing, and any node accepts a request and forwards it to the owner. Node-to-node traffic runs over custom TCP protocols.",
     measured: "100K+ reads and writes under stress test at 100% success; 10,000 batched PUT/GETs in 0.9 s.",
     links: [{ label: "Source", href: "https://github.com/baltej223/dukedb" }],
     featured: true,
