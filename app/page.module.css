@@ -1,44 +1,8 @@
-/* ---------- Top rail ---------- */
-.top {
-  padding-block: var(--s-4);
-  align-items: baseline;
-}
-
-.nav {
-  grid-column: 1 / span 9;
-  display: flex;
-  gap: var(--s-5);
-  font-size: 0.875rem;
-}
-
-.topRight {
-  grid-column: 11 / -1;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: var(--s-5);
-  font-size: 0.875rem;
-}
-
-.topRight > a {
-  text-decoration-color: transparent;
-}
-
-.topRight > a:hover {
-  text-decoration-color: currentColor;
-}
-
-.nav a {
-  text-decoration-color: transparent;
-}
-
-.nav a:hover {
-  text-decoration-color: currentColor;
-}
-
-
 /* ---------- Hero ---------- */
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   grid-template-rows: auto minmax(0, 1fr);
   min-height: max(40rem, calc(100svh - 3.5rem));
   padding-bottom: var(--margin);
@@ -119,24 +83,27 @@ a.indexRow:hover .indexName {
   text-align: right;
 }
 
-.artwork {
-  grid-column: 11 / -1;
-  grid-row: 1 / span 2;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+/* Hero text sits above the background field. Only text and controls take the
+   pointer; empty space passes through so the field can be drawn on. */
+.hero > :not(canvas) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
 }
 
-.artworkNote {
-  font-size: 0.875rem;
-  color: var(--ink-2);
-  padding-bottom: var(--s-3);
-  max-width: 40rem;
+.hero :is(a, button, h1, p, li, dl) {
+  pointer-events: auto;
 }
 
-.artworkNote b {
-  font-weight: 600;
-  color: var(--ink);
+/* Solid ground under the small text keeps contrast independent of the field. */
+.index {
+  background: var(--ground);
+}
+
+.legend {
+  grid-column: 15 / -1;
+  grid-row: 2;
+  align-self: end;
 }
 
 /* ---------- Sections ---------- */
@@ -234,18 +201,7 @@ a.indexRow:hover .indexName {
   border-top: 1px solid var(--rule);
 }
 
-.footer {
-  padding-bottom: var(--s-9);
-}
 
-.contact {
-  grid-column: 12 / -1;
-  margin-top: var(--s-4);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2) var(--s-5);
-  font-size: 1.125rem;
-}
 
 /* ---------- Featured work ---------- */
 .bigHead {
@@ -269,7 +225,7 @@ a.indexRow:hover .indexName {
 }
 
 .fText {
-  grid-column: 1 / span 9;
+  grid-column: 1 / span 12;
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
@@ -314,7 +270,7 @@ a.indexRow:hover .indexName {
 }
 
 .fPlate {
-  grid-column: 11 / -1;
+  grid-column: 15 / -1;
 }
 
 .alsoHead {
@@ -362,7 +318,7 @@ a.indexRow:hover .indexName {
     linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l) no-repeat;
 }
 
-/* Shown greyscale; natural colour returns on hover. */
+/* Shown greyscale; natural colour returns while the About section is hovered. */
 .portrait img {
   display: block;
   width: 100%;
@@ -372,7 +328,7 @@ a.indexRow:hover .indexName {
 }
 
 @media (hover: hover) {
-  .portrait:hover img {
+  .about:hover .portrait img {
     filter: grayscale(0) contrast(1);
     transition-duration: 380ms;
   }
@@ -382,7 +338,22 @@ a.indexRow:hover .indexName {
   opacity: 0.92;
 }
 
-#about .prose {
+.aboutProse {
+  display: grid;
+  gap: var(--s-4);
+  text-wrap: pretty;
+}
+
+.aboutLead {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 500;
+  font-variation-settings: "wdth" 104;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+  margin-bottom: var(--s-2);
+}
+
+.about .prose {
   grid-row: 1;
 }
 
@@ -458,48 +429,21 @@ a.indexRow:hover .indexName {
   max-width: 34rem;
 }
 
-/* ---------- Contact ---------- */
-.mail {
-  grid-column: 12 / -1;
-  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
-  font-weight: 700;
-  font-variation-settings: "wdth" 118;
-  letter-spacing: -0.025em;
-  line-height: 1;
-}
 
-.mail a {
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.12em;
-}
+
 
 /* ---------- Narrow ---------- */
 @media (max-width: 960px) {
-  .nav {
-    grid-column: 1 / span 16;
-    flex-wrap: wrap;
-    gap: var(--s-1) var(--s-4);
-  }
-
-  .topRight {
-    grid-column: 17 / -1;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--s-1);
-  }
-
   .identity,
-  .artwork,
+  .legend,
   .fText,
   .fPlate,
   .taal,
-  .mail,
   .portrait,
   .alsoHead,
   .sectionHead,
   .projects,
-  .prose,
-  .contact {
+  .prose {
     grid-column: 1 / -1;
   }
 
@@ -514,10 +458,12 @@ a.indexRow:hover .indexName {
     grid-column: 1 / -1;
   }
 
-  .artwork {
+  /* Open band where the field shows through, then the legend. */
+  .legend {
     grid-row: auto;
-    height: calc(100vw + 14rem);
-    margin-top: var(--s-6);
+    order: 1;
+    margin-top: 60vw;
+    padding-top: var(--s-3);
   }
 
   .entries li {
@@ -533,7 +479,7 @@ a.indexRow:hover .indexName {
     max-width: 18rem;
   }
 
-  #about .prose {
+  .about .prose {
     grid-row: auto;
   }
 

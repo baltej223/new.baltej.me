@@ -26,10 +26,15 @@ export function drawField(
   cols: number,
   rows: number,
   ramp: Ramp,
+  opts: { transparent?: boolean } = {},
 ): void {
   const { width: W, height: H } = ctx.canvas;
-  ctx.fillStyle = rgb(ramp.ground);
-  ctx.fillRect(0, 0, W, H);
+  if (opts.transparent) {
+    ctx.clearRect(0, 0, W, H);
+  } else {
+    ctx.fillStyle = rgb(ramp.ground);
+    ctx.fillRect(0, 0, W, H);
+  }
   const cw = W / cols;
   const ch = H / rows;
   const gap = cw >= 6 ? Math.max(1, Math.round(cw * 0.12)) : 0;

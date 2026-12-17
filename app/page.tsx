@@ -1,8 +1,9 @@
 import Emergence from "@/components/emergence/Emergence";
 import Plate from "@/components/plates/Plate";
 import Rich from "@/components/Rich";
-import PaletteSwitch from "@/components/PaletteSwitch";
-import { contact, experience, person, projects, recognition, writing } from "@/content/site";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/footer/SiteFooter";
+import { experience, person, projects, recognition, writing } from "@/content/site";
 import s from "./page.module.css";
 
 const BOLS = ["dha", "dhin", "dhin", "dha", "dha", "dhin", "dhin", "dha", "dha", "tin", "tin", "ta", "ta", "dhin", "dhin", "dha"];
@@ -16,19 +17,7 @@ const TEENTAAL = BOLS.map((bol, i) => ({
 export default function Home() {
   return (
     <>
-      <header className={`grid ${s.top}`}>
-        <nav className={s.nav} aria-label="Sections">
-          <a href="#work">Work</a>
-          <a href="#writing">Writing</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-          <a href="https://baltej.me/resume.pdf">Résumé</a>
-          <a href="https://github.com/baltej223">GitHub</a>
-        </nav>
-        <div className={s.topRight}>
-          <PaletteSwitch />
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className={`grid ${s.hero}`} aria-labelledby="name">
@@ -41,13 +30,7 @@ export default function Home() {
             <p className={s.intro}>{person.intro}</p>
           </div>
 
-          <div className={s.artwork}>
-            <p className={s.artworkNote}>
-              <b>Emergence.</b> Conway&rsquo;s Game of Life, running live in your browser. Colour is each
-              cell&rsquo;s age. Draw on the field to add cells.
-            </p>
-            <Emergence />
-          </div>
+          <Emergence legendClassName={s.legend} />
 
           <div className={s.index}>
             <h2 className={s.indexHead}>Selected work</h2>
@@ -186,17 +169,26 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className={`grid ${s.section}`} aria-labelledby="about-h">
+        <section id="about" className={`grid ${s.section} ${s.about}`} aria-labelledby="about-h">
           <h2 id="about-h" className={s.sectionHead}>About</h2>
           <picture className={s.portrait}>
             <source srcSet="/images/baltej.webp" type="image/webp" />
             <img src="/images/baltej.jpg" width={800} height={1000} alt="Baltej Singh" loading="eager" decoding="async" />
           </picture>
-          <div className={s.prose}>
+          <div className={`${s.prose} ${s.aboutProse}`}>
+            <p className={s.aboutLead}>
+              I&rsquo;m in my third year of computer science at Thapar, and I&rsquo;m fascinated by systems that
+              continue working under pressure: distributed databases, operating systems, compilers, networking, and the
+              low-level abstractions that power modern infrastructure.
+            </p>
             <p>
-              I&rsquo;m in my third year of computer science at Thapar. Most of what I know I learned by rebuilding
-              something I was already using, until the parts stopped looking like magic. Away from the keyboard:
-              Hindustani classical music, poetry, and learning languages.
+              I don&rsquo;t build projects to fill a portfolio. I build them because I enjoy understanding how things
+              work from first principles. Most of what I know I learned by rebuilding something I was already using,
+              until the parts stopped looking like magic.
+            </p>
+            <p>
+              Away from the keyboard, I spend time on Hindustani classical music, poetry and learning languages, and on
+              reading, journaling and running. They remind me that progress comes from consistency, not intensity.
             </p>
           </div>
           <figure className={s.taal}>
@@ -217,19 +209,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="contact" className={`grid ${s.section} ${s.footer}`} aria-labelledby="contact-h">
-        <h2 id="contact-h" className={s.sectionHead}>Contact</h2>
-        <p className={s.mail}>
-          <a href={contact[0]!.href}>{contact[0]!.label}</a>
-        </p>
-        <ul className={s.contact}>
-          {contact.slice(1).map((c) => (
-            <li key={c.href}>
-              <a href={c.href}>{c.label}</a>
-            </li>
-          ))}
-        </ul>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

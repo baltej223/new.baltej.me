@@ -39,7 +39,8 @@ leave it in place.
 app/
   layout.tsx          fonts (Archivo with width axis, Fragment Mono), palette boot script
   globals.css         ALL design tokens + 4 palettes (cooling default, dye, graphite, night)
-  page.tsx            the single page: hero, Work, Experience, Writing, About, Contact
+  page.tsx            home: hero, Work, Experience, Writing, About, Contact
+  contact/page.tsx    "Write to me" page with the contact form
   page.module.css     page layout on the 24-column grid
 content/site.ts       ALL factual content (projects, recognition, experience, links)
 components/
@@ -47,12 +48,15 @@ components/
   plates/Plate.tsx    host for project illustrations (sizing, DPR, visibility, reduced motion)
   Rich.tsx            renders <Focus>…</Focus> emphasis in content strings
   PaletteSwitch.tsx   top-right palette cycler (persists in localStorage)
+  SiteHeader.tsx      shared top nav (home link appears on inner pages)
+  contact/ContactForm.tsx  form UI: validation, states, receipt
 lib/
   sim/engine.ts       PROTOTYPE TypeScript Life engine (B3/S23, torus, ages) → to be replaced by Rust/WASM
   sim/renderer.ts     canvas drawing for field + history (no sim logic)
   sim/palette.ts      age buckets + reading ramp colours from CSS tokens
   plates/*.ts         one file per illustration program (pure logic + draw)
   palette-boot.ts     pre-paint script that applies the saved palette
+  contact.ts          contact client: validation + sendMessage (stub until an endpoint is set)
 public/images/        baltej.webp / baltej.jpg (portrait, metadata stripped)
 PRODUCT.md            verified facts, resolved questions, principles
 DESIGN.md             visual system reference
@@ -97,6 +101,25 @@ Edit only `content/site.ts`. A project is data:
    real computed steps so the plate is never empty on first view. Label it
    "Illustration: …" and mark synthetic data as synthetic.
 
+### Contact form (`/contact`)
+The form posts to the owner's Cloudflare Worker at
+`https://contactbaltej.baltej963.workers.dev/` (deployed and tested by the owner,
+2026-12-17; it is not in this repo). The client is `lib/contact.ts`. The comment at
+the top of that file holds the full API contract:
+- `POST` JSON `{ name, email, message }`, all trimmed and required. Limits are 100, 254
+  and 5000 characters.
+- Success is `200 { success: true }`. Errors are `400/405/500 { error }`.
+- CORS is open, and no keys or secrets are needed on the frontend.
+- **Not** sent: `company`, a client-side honeypot. If it is filled, the client
+  silently reports success and sends nothing. The Worker has no CAPTCHA or rate
+  limit; any abuse protection must be added on the Worker side.
+- The UI shows only friendly sentences, mapped in `explain()`. It never shows raw server
+  text or exceptions. Input is kept on failure and cleared only on success. A
+  ref lock prevents double submits. Requests time out after 15 s.
+- `NEXT_PUBLIC_CONTACT_ENDPOINT=stub npm run build` gives a test mode that sends
+  nothing, and the UI says so. Any other value overrides the URL.
+- Don't send test messages to the live Worker without asking: they land in the owner's inbox.
+
 ## 5. Invariants (do not break)
 
 - **Truthful computation.** Life is exactly B3/S23, synchronous, double-buffered,
@@ -119,18 +142,34 @@ Edit only `content/site.ts`. A project is data:
 
 - **Framing:** do not brand Baltej a "systems engineer" (it reads as a senior
   role). He is a CS undergraduate who learns by building things from scratch.
-- **Hero:** the owner approved it as is: name, intro, index of work and
-  awards on the left (cols 1–9); the live field, telemetry and row history on
-  the right (cols 11–24). Do not restructure it.
+- **Hero:** name, intro, and the index of work and awards sit on the left (cols 1–9).
+  The Game of Life is a **background** behind the whole hero (owner's choice,
+  2026-12-17): faint under the text, stronger on the open right side, faded at
+  the top and bottom edges. A small legend (key, telemetry, Pause/Step/Reseed)
+  sits bottom-right. The telemetry shows only generation, population and seed;
+  the owner removed Rule and Grid to keep it calm. Cells are a fixed 12 px, so the grid size
+  depends on the viewport. On touch screens a tap drops an R-pentomino.
+  The page still scrolls under a finger. Text blocks over the field
+  (`.index`, the legend) have a solid `--ground` background for contrast.
 - **Palettes:** "Cooling" is the default (newborn cells hot vermilion, cooling
   to ink). Dye, Graphite and Night are available through the top-right switch.
-- **Plates:** keep the four custom animations: DukeDB (push gossip),
+- **Plates:** kept small (cols 15–24 on desktop, 4:3 on phones). Keep the four custom animations: DukeDB (push gossip),
   HTTP server in C (hex dump parsed byte by byte), Multiple linear regression
   (OLS refit), and Mirage AR Showdown (pods autoscaling across 5 nodes). opencl-rs
   is *not* featured and has no animation. The owner explicitly removed one.
-- **About:** the text is the owner's own words; do not rewrite it. The teentaal
-  figure is approved. The portrait uses the wider crop and is greyscale with a
-  hover fade to natural colour. Its frame is a mat, a hairline border and crop marks.
+- **About:** the text merges two drafts the owner wrote (2026-12-17), at the owner's
+  request. Keep the copy edits minimal. The first
+  paragraph is set as a larger lead. The teentaal figure was approved earlier.
+  The portrait uses the wider crop, greyscale, with a mat, a hairline border and crop marks.
+- **Footer** (`components/footer`, shared by both pages): a big "Write to me →"
+  call (the contact page shows the email instead), Index/Elsewhere/Documents
+  columns, then the name as a full-width **cell wordmark**. Archivo is
+  rasterised into Life cells at about 7 px; the cells start at age 64 (ink), and Run
+  lets B3/S23 take the name apart (Reset restores it). The caption reports the real
+  grid, generation and population. Below that: copyright and "Back to top" (the owner removed the colophon line).
+- **Contact:** the nav's "Contact" goes to `/contact` ("Write to me"). It is
+  typographic, with no illustrations, by the owner's request.
+- **About hover:** the portrait turns colour while the *About section* is hovered.
 - **Nav:** Work · Writing · About · Contact · Résumé · GitHub on the left,
   palette switch on the right. The résumé is linked externally at
   `https://baltej.me/resume.pdf` (the PDF contains a phone number, so it is
@@ -164,7 +203,7 @@ Open factual questions (ask the owner; never guess):
 - `Predictor-for-Malaria-Cells` returns 404 publicly: private or renamed? It's a placeholder.
 - Nivesh Assist: no link or stack yet (placeholder).
 - opencl-rs date: the old site says Jul 2026, but the repo was created Jun 2026. The site shows "2026".
-- Writing entries link to the posts.baltej.me root; specific post URLs are unknown.
+- Writing: the CAP theorem entry links to its Medium post (URL given by the owner). Other posts need their URLs from the owner.
 
 ## 8. Verifying visually
 

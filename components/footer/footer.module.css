@@ -1,0 +1,196 @@
+.footer {
+  margin-top: var(--s-8);
+  padding-top: var(--s-7);
+  border-top: 1px solid var(--ink);
+  row-gap: var(--s-8);
+}
+
+/* ---------- Call to write ---------- */
+.cta {
+  grid-column: 1 / span 11;
+}
+
+.ctaLabel {
+  font: var(--mono-s);
+  color: var(--ink-3);
+  margin-bottom: var(--s-4);
+}
+
+.ctaBig {
+  font-size: clamp(2.5rem, 5.4vw, 5rem);
+  font-weight: 750;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.ctaBig a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+  transition: background-size 380ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.ctaBig a:hover {
+  color: var(--signal-text);
+  background-size: 100% 2px;
+}
+
+.ctaBig span {
+  display: inline-block;
+  transition: translate 380ms var(--ease-out);
+}
+
+.ctaBig a:hover span {
+  translate: 0.12em 0;
+}
+
+/* An address is long: smaller and allowed to break so it never runs into the columns. */
+.ctaEmail {
+  font-size: clamp(1.75rem, 3.1vw, 2.875rem);
+  font-variation-settings: "wdth" 112;
+  overflow-wrap: anywhere;
+}
+
+.ctaSmall {
+  margin-top: var(--s-4);
+  font-size: 1.0625rem;
+  color: var(--ink-2);
+}
+
+/* ---------- Link columns ---------- */
+.cols {
+  grid-column: 13 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-self: start;
+}
+
+.colHead {
+  font: var(--mono-s);
+  color: var(--ink-3);
+  padding-bottom: var(--s-2);
+  margin-bottom: var(--s-2);
+  border-bottom: 1px solid var(--ink);
+}
+
+.col ul {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.col a {
+  text-decoration-color: transparent;
+  font-size: 0.9375rem;
+}
+
+.col a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Wordmark ---------- */
+.full {
+  grid-column: 1 / -1;
+}
+
+.wordmarkCanvasWrap {
+  width: 100%;
+}
+
+.wordmarkCanvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6 / 1; /* replaced by the real cols/rows ratio once measured */
+  cursor: pointer;
+}
+
+.wordmarkRail {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin-top: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--rule);
+  font: var(--mono-s);
+  color: var(--ink-2);
+}
+
+.num {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.controls button {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.25em;
+}
+
+.controls button:hover {
+  text-decoration-color: var(--ink);
+}
+
+.controls button[aria-pressed="true"] {
+  color: var(--signal-text);
+}
+
+/* ---------- Base line ---------- */
+.base {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding-block: var(--s-4) var(--s-6);
+  margin-top: calc(-1 * var(--s-6));
+  font: var(--mono-s);
+  color: var(--ink-3);
+}
+
+.base p:first-child {
+  grid-column: 1 / span 8;
+}
+
+.top {
+  grid-column: 20 / -1;
+  text-align: right;
+}
+
+.base a {
+  color: var(--ink-2);
+}
+
+@media (max-width: 960px) {
+  .cta,
+  .cols {
+    grid-column: 1 / -1;
+  }
+
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--s-6);
+  }
+
+  .base {
+    grid-template-columns: 1fr;
+    row-gap: var(--s-2);
+  }
+
+  .base p:first-child,
+  .top {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}

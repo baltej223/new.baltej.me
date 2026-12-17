@@ -47,14 +47,21 @@ Each palette defines: `--ground`, `--field-ground`, `--ink`, `--ink-2`,
 - The focus ring is 2px `--ink`.
 
 ## Components
-- **Hero artwork** (`components/emergence`): a 96×48 torus field at 2:1. Small
-  ticks mark the recorded row. A mono telemetry rail separates configured values
-  (lighter) from measured values (full ink). Controls are text buttons with
-  underlines. Below sit the row history (3px per generation, newest at the top)
-  and a caption with the age key.
+- **Hero field** (`components/emergence`): a live Game of Life behind the hero
+  at 12 px per cell. It is masked to be faint (14%) under the text, about 50% on the
+  open right side, and faded out at the top and bottom, so it merges with the
+  page. A mono legend sits bottom-right: a note, the age key, telemetry
+  (configured values lighter than measured ones) and text-button controls.
 - **Plates** (`components/plates`): a canvas on `--field-ground`, then a hairline,
-  a mono title ("Illustration: …") and a live caption. Default ratio 16:9; square
-  below 600px.
+  a mono title ("Illustration: …") and a live caption. They sit on cols 15–24
+  beside the text (cols 1–12). Default ratio 16:9; 4:3 below 600px.
+- **Form** (`/contact`): numbered mono labels ("01 Your name"), large Archivo
+  inputs with only a bottom hairline (no boxes). Focus is a 2px ink rule; an
+  error is a signal-colour rule plus a mono message. Submit is a square ink block
+  that inverts on hover. After sending, a mono receipt shows From, Length and Time.
+- **Footer**: a top rule in ink. A display-size "Write to me →" (wdth 125) whose
+  underline draws in on hover. Three mono-headed link columns. A full-bleed
+  wordmark of the name in cells (static until Run). A mono base line.
 - **Index rows**: name in 600 weight plus the description in `--ink-2`, with mono
   metadata right-aligned and 1px `--rule` separators. Group headings sit on a
   1px `--ink` rule.
@@ -68,7 +75,7 @@ Each palette defines: `--ground`, `--field-ground`, `--ink`, `--ink-2`,
 - The page uses no cards, pills, shadows, gradients, glass, icon sets or emoji.
 
 ## Motion
-- Continuous motion belongs to computation only: the hero and the plates.
+- Continuous motion belongs to computation only: the hero background and the plates.
   Interface motion is small and functional:
   - colour and underline transitions at 160ms with `--ease-out`
     (`cubic-bezier(0.23, 1, 0.32, 1)`);

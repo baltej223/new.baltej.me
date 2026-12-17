@@ -43,7 +43,7 @@ Visitors arrive from résumé links, GitHub, LinkedIn, hackathon contexts and po
 - Name: Baltej Singh. Working title of the artwork: "Emergence" (provisional).
 - Voice: specific, understated, authentic. Avoid generic developer slogans.
 - Independent of the friend's (Saurya's) portfolio, which is a quality bar only. No screenshot was provided, so the work proceeds from the written description.
-- Personal interests (Hindustani classical music, harmonium, poetry, languages, mathematics) may colour the personality subtly.
+- Personal interests named in About (owner-approved, 2026-12-17): Hindustani classical music, poetry, learning languages, reading, journaling, running. The teentaal figure illustrates the Hindustani interest.
 
 ## Evidence on Hand
 
@@ -57,7 +57,7 @@ Verified from the old site and résumé (public/resume.pdf):
 - **Nivesh Assist** (Feb 2026): AI-powered fintech platform (portfolio analysis, mutual-fund comparison); won 1st at Makeathon 8.0. Show on site.
 - **multiple_linear_regression** (ML): github.com/baltej223/multiple_linear_regression (details to read from repo).
 - **Predictor-for-Malaria-Cells** (ML): github.com/baltej223/Predictor-for-Malaria-Cells (details to read from repo).
-- **Experience:** Backend Developer, Electronics Department, Thapar University (Jun–Jul 2026): NOC generation pipeline (TypeScript, PostgreSQL) serving 250+ students; 20+ REST endpoints.
+- **Experience:** Backend Developer, Electronics Department, Thapar University (Jun–Jul 2026): NOC generation pipeline (TypeScript, PostgreSQL); 20+ REST endpoints. (The owner removed "serving 250+ students" from the site on 2026-12-17; don't reintroduce it.)
 - **Awards:** 1st place, Makeathon 8.0, Thapar (Feb 2026), project Nivesh Assist; Runner-up, Web3 Hackathon, Tantrafiesta 2025, IIIT Nagpur (Oct 2025).
 - **Writing:** posts.baltej.me (e.g. "CAP Theorem", Nov 2026).
 - **Links:** github.com/baltej223, linkedin.com/in/baltej223 (confirmed), x.com/Baltej_223, leetcode.com/baltej_singh, stackoverflow user 18618367, youtube @baltejsingh21, instagram baltej_223, email baltej963@gmail.com, résumé PDF, PGP pubkey page.
@@ -66,7 +66,7 @@ Resolved with user (2026-12-17):
 - HTTP server date: Mar 2026 (résumé is authoritative).
 - LinkedIn: /in/baltej223.
 - The old about-page copy is discarded and will be rewritten from scratch.
-- OS is removed from the interests. ML is represented by the two repos above.
+- ML is represented by the two repos above. (An earlier note removed OS from the interests; the owner's own About text, 2026-12-17, now names operating systems among the systems he is fascinated by.)
 - No phone number on the site.
 - Mirage AR Showdown and Nivesh Assist both appear on the site.
 

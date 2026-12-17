@@ -16,6 +16,8 @@ export interface LifeEngine {
   ages(): Uint16Array;
   step(): void;
   setAlive(x: number, y: number): void;
+  /** Replace the whole field with the given ages (row-major); generation resets to 0. */
+  load(ages: Uint16Array): void;
   clear(): void;
   seedRandom(seed: number, density: number): void;
 }
@@ -79,6 +81,17 @@ export class PrototypeLife implements LifeEngine {
       this.cur[i] = 1;
       this.population++;
     }
+  }
+
+  load(ages: Uint16Array): void {
+    let pop = 0;
+    for (let i = 0; i < this.cur.length; i++) {
+      const a = ages[i] ?? 0;
+      this.cur[i] = a;
+      if (a) pop++;
+    }
+    this.population = pop;
+    this.generation = 0;
   }
 
   clear(): void {

@@ -143,13 +143,13 @@ export const experience = [
     org: "Electronics Department, Thapar Institute",
     date: "Jun–Jul 2026",
     summary:
-      "Built the <Focus>No Objection Certificate pipeline</Focus> for the university's internship portal in TypeScript and PostgreSQL, now <Focus>serving 250+ students</Focus>, with 20+ REST endpoints for internships, student records and documents.",
+      "Built the <Focus>No Objection Certificate pipeline</Focus> for the university's internship portal in TypeScript and PostgreSQL, with 20+ REST endpoints for internships, student records and documents.",
   },
 ];
 
 export const writing = {
   home: "https://posts.baltej.me",
-  entries: [{ title: "CAP theorem and the design of distributed systems", date: "Nov 2026", href: "https://posts.baltej.me" }],
+  entries: [{ title: "CAP theorem and the design of distributed systems", date: "Nov 2026", href: "https://medium.com/@baltej223/cap-theorem-how-it-affects-the-design-decision-while-designing-a-distributed-system-c7a11c1ce90c" }],
 };
 
 export const contact: Link[] = [
