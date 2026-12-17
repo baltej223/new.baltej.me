@@ -26,7 +26,7 @@ export function drawField(
   cols: number,
   rows: number,
   ramp: Ramp,
-  opts: { transparent?: boolean } = {},
+  opts: { transparent?: boolean; gapRatio?: number } = {},
 ): void {
   const { width: W, height: H } = ctx.canvas;
   if (opts.transparent) {
@@ -37,7 +37,7 @@ export function drawField(
   }
   const cw = W / cols;
   const ch = H / rows;
-  const gap = cw >= 6 ? Math.max(1, Math.round(cw * 0.12)) : 0;
+  const gap = cw >= 6 ? Math.max(1, Math.round(cw * (opts.gapRatio ?? 0.12))) : 0;
   // Batch by bucket: one path + fill per colour step.
   for (let b = 0; b < ramp.steps.length; b++) {
     ctx.beginPath();

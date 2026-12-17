@@ -6,6 +6,7 @@ import s from "./palette-switch.module.css";
 
 export const PALETTES = [
   { id: "cooling", name: "Cooling" },
+  { id: "paper", name: "Paper" },
   { id: "dye", name: "Dye" },
   { id: "graphite", name: "Graphite" },
   { id: "night", name: "Night" },

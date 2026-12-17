@@ -51,6 +51,13 @@
   overflow-wrap: anywhere;
 }
 
+/* An address is long: smaller and allowed to break so it never runs into the columns. */
+.ctaEmail {
+  font-size: clamp(1.75rem, 3.1vw, 2.875rem);
+  font-variation-settings: "wdth" 112;
+  overflow-wrap: anywhere;
+}
+
 .ctaSmall {
   margin-top: var(--s-4);
   font-size: 1.0625rem;

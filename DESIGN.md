@@ -36,6 +36,7 @@ Each palette defines: `--ground`, `--field-ground`, `--ink`, `--ink-2`,
 | Palette | Idea | Ground | Age ramp |
 |---|---|---|---|
 | **cooling** (default) | newborn hot, settles to ink | #e4e4df | #ff4415 → greys → #0f1115 |
+| paper | white page, hot newborns cooling through slate blues | #ffffff | #ff3b0a → #9aa3b5 → #0e1220 |
 | dye | natural dyes: madder, turmeric, overdyed green, indigo | #ebe7de | #b3261e → #d6a21f → #1b2643 |
 | graphite | vermilion through browns to black | #e5e5e0 | #ff4a1c → #141414 |
 | night | dark ground, bright dye ramp | #121110 | #e8443a → #3d5591 |
@@ -48,8 +49,8 @@ Each palette defines: `--ground`, `--field-ground`, `--ink`, `--ink-2`,
 
 ## Components
 - **Hero field** (`components/emergence`): a live Game of Life behind the hero
-  at 12 px per cell. It is masked to be faint (14%) under the text, about 50% on the
-  open right side, and faded out at the top and bottom, so it merges with the
+  at 12 px per cell. It is masked to be faint (14%) under the text, full strength on the
+  open right side (cells drawn with a 30% gap, so the colours stay true but the field stays light), and faded out at the top and bottom, so it merges with the
   page. A mono legend sits bottom-right: a note, the age key, telemetry
   (configured values lighter than measured ones) and text-button controls.
 - **Plates** (`components/plates`): a canvas on `--field-ground`, then a hairline,

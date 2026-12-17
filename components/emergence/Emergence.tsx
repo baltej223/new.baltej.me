@@ -91,7 +91,7 @@ export default function Emergence({ legendClassName }: { legendClassName?: strin
         acc = 0;
       }
       if (dirty) {
-        drawField(ctx, engine.ages(), cols, rows, ramp, { transparent: true });
+        drawField(ctx, engine.ages(), cols, rows, ramp, { transparent: true, gapRatio: 0.3 });
         telemetry();
         dirty = false;
       }
